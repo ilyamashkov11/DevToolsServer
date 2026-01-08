@@ -1,0 +1,12 @@
+{
+  "Geo": "Australia",
+  "RuleSets": [
+    "Solution Checker"
+  ],
+  "ExcludedFileNamePattern": [
+    "*jquery*",
+    "*json*",
+    "*dg.xrmquery*",
+    "*vue*"
+  ]
+}

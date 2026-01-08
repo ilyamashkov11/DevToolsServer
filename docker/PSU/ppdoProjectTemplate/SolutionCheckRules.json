@@ -1,0 +1,14 @@
+[
+    {
+      "Id": "il-specify-column",
+      "OverrideLevel": "Medium"
+    },
+    {
+      "Id": "il-use-autonumber-feature",
+      "OverrideLevel": "Medium"
+    },
+    {
+      "Id": "il-avoid-lock-plugin",
+      "OverrideLevel": "Medium"
+    }
+  ]

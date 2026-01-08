@@ -1,0 +1,1 @@
+﻿New-PSUApp -Name "Power Platform DevOps" -FilePath "dashboards\Power Platform DevOps\Power Platform DevOps.ps1" -BaseUrl "/ppdo" -Environment "Integrated" -Authenticated -Role @('Administrator') -AutoDeploy

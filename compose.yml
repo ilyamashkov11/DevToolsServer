@@ -1,0 +1,44 @@
+name: dev-tools-server
+services:
+  # A container hosting the PowerShell Universal server 
+  psu-windows:
+    container_name: psu-windows-container
+    image: psu-windows-image:latest             # Gives the image a custom name
+    build:
+      context: ./docker/PSU
+      dockerfile: psu.dockerfile
+    expose:                                     # Makes port available to other containers in the network (not to host)
+      - "5000"
+    volumes:
+      - ./docker/PSU/ppdoProjectTemplate:C:/ppdo-template:rw
+    environment:
+      - ApplicationURL=https://localhost:443
+      # - Data__ApplicationUrl=https://localhost:8443
+      # - ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
+  
+  # A container hosting the NGINX reverse proxy server
+  nginx-windows:
+    container_name: nginx-windows-container
+    image: nginx-windows-image:latest           # Gives the image a custom name
+    restart: unless-stopped
+    build:
+      context: ./docker/nginx
+      dockerfile: nginx.dockerfile
+    volumes:
+      - ./nginx/conf:C:/nginx-1.26.3/conf:ro    # Mounting ./nginx/conf onto C:/nginx-1.26.3/conf in read-only mode
+      - ./nginx/html:C:/nginx-1.26.3/html:ro    # Mounting ./nginx/html onto C:/nginx-1.26.3/html in read-only mode
+      - ./nginx/certs:C:/nginx-1.26.3/certs:ro  # Mounting local certs folder to container to let NGINX use localhost cert for now until the server has a domain to run on
+      # - ./certbot/conf:/etc/letsencrypt:ro    #TODO: Once a public domain exists, generate free SSL cert using LetsEncrypt
+      # - ./certbot/www:/var/www/certbot:ro
+    ports:
+      - "8080:80"
+      - "443:443"
+
+  #TODO: Once a public domain exists, generate free SSL cert using LetsEncrypt
+  # certbot:
+  #   container_name: certbot-container
+  #   image: certbot/certbot
+  #   volumes:
+  #     - ./certbot/conf:/etc/letsencrypt:ro
+  #     - ./certbot/www:/var/www/certbot:ro
+  #   command: certonly --webroot -w /var/www/certbot --force-renewal --email ilyamashkov.22@gmail.com -d <domain> --agree-tos

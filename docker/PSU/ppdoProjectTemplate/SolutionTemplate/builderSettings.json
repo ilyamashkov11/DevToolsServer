@@ -1,0 +1,25 @@
+﻿{
+  "suppressINotifyPattern": true,
+  "suppressGeneratedCodeAttribute": true,
+  "language": "CS",
+  "namespace": "ModelBuilder",
+  "serviceContextName": "XrmContext",
+  "generateSdkMessages": true,
+  "generateGlobalOptionSets": false,
+  "emitFieldsClasses": true,
+  "entityTypesFolder": "Entities",
+  "messagesTypesFolder": "Messages",
+  "optionSetsTypesFolder": "OptionSets",
+  "entityNamesFilter": [
+    "systemuser",
+    "team",
+    "businessunit",
+    "environmentvariabledefinition",
+    "environmentvariablevalue"
+  ],
+  "messageNamesFilter": [
+    "search*"
+  ],
+  "emitEntityETC": false,
+  "emitVirtualAttributes": false
+}
